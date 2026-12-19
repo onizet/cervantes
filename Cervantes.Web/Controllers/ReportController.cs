@@ -1440,7 +1440,7 @@ private static string ReplaceTableRowWithFor(string htmlContent)
                                     var package = WordDocumentFactory.Create(generatedDocument);
                                     // Convert the header, footer, and cover HTML to OpenXML elements.
                                     // The export loads nothing outside the stored HTML; inline data: images still render.
-                                    var converter = new HtmlToOpenXml.HtmlConverter(package) {
+                                    var converter = new HtmlToOpenXml.HtmlConverter(package, HtmlToOpenXml.IO.OfflineWebRequest.Instance) {
                                         ContinueNumbering = false,
                                         // renders only what is inside the HTML. HtmlToOpenXml decodes inline data: images itself,
                                         // other URL (remote, local file or relative) is refused.
